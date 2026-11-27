@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: hsl(62, 93%, 61%);
+  background: #080b16;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+html, body, #root { min-width: 320px; min-height: 100%; margin: 0; }
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(35, 57, 111, .34), transparent 52%),
+    radial-gradient(ellipse at 12% 90%, rgba(101, 60, 155, .15), transparent 38%),
+ #c0f693;;
+}
+button { font: inherit; }
+.app-shell { background-color: #beedbb; min-height: 100vh; position: relative; overflow: hidden; isolation: isolate; }
+.coin-shower-frame {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  border: 0; pointer-events: none; z-index: 5; background: transparent;
+}
+.topbar {
+  height: 82px; max-width: 1160px; margin: 0 auto; padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative; z-index: 6; border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.brand { display: inline-flex; gap: 11px; align-items: center; color: #fff; text-decoration: none; font: 700 19px 'Space Grotesk', sans-serif; letter-spacing: -.6px; }
+.brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: #17110a; background: linear-gradient(145deg,#ffe59a,#e5a72c); box-shadow: 0 5px 24px rgba(238,179,59,.2); }
+.brand-accent { color: #f0bd55; }
+.topbar-note { color: #9ca5c1; font-size: 10px; letter-spacing: 1.7px; font-weight: 700; display: flex; align-items: center; gap: 9px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #69d9a4; box-shadow: 0 0 12px #69d9a4; }
+.hero {
+  position: relative; z-index: 6; width: min(760px, calc(100% - 40px));
+  margin: 0 auto; min-height: calc(100vh - 142px); display: flex;
+  flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: 70px 0 90px;
+}
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #f0bd55; font-size: 11px; font-weight: 700; letter-spacing: 2.3px; }
+h1 { margin: 22px 0 17px; font: 700 clamp(58px, 10vw, 104px)/.98 'Space Grotesk', sans-serif; letter-spacing: -6px; }
+h1 span { color: #f0bd55; }
+.intro { max-width: 500px; margin: 0; color: #a9b1c8; font-size: 16px; line-height: 1.8; }
+.toggle-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  margin-top: 34px; padding: 15px 23px; border: 1px solid rgba(255,224,157,.35);
+  border-radius: 12px; color: #17110a; background: linear-gradient(135deg,#ffe59a,#e6aa37);
+  font-weight: 700; cursor: pointer; box-shadow: 0 10px 35px rgba(225,166,47,.16);
+  transition: transform .2s, box-shadow .2s;
+}
+.toggle-button:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(225,166,47,.25); }
+.toggle-button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.hint { display: flex; align-items: center; gap: 11px; margin-top: 46px; color: #858da7; font-size: 12px; }
+.hint-icon { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid rgba(255,255,255,.1); border-radius: 9px; color: #eabb5e; }
+footer { position: relative; z-index: 6; height: 60px; display: flex; justify-content: center; align-items: center; gap: 11px; color: #66708d; font-size: 10px; font-weight: 700; letter-spacing: 1.6px; }
+footer span { color: #d7a84f; }
+@media (max-width: 600px) {
+  .topbar { height: 70px; padding: 0 20px; }
+  .topbar-note { font-size: 8px; letter-spacing: 1px; }
+  h1 { letter-spacing: -3px; }
+  .intro { font-size: 14px; }
+  .hint { max-width: 290px; line-height: 1.6; text-align: left; }
+}
+
+/* Clickable treasure pot */
+.pot-button {
+  appearance: none; border: 0; background: transparent; color: inherit;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  margin-top: 22px; padding: 8px 18px 14px; cursor: pointer;
+  position: relative; z-index: 7; border-radius: 24px;
+  transition: transform .22s ease, filter .22s ease;
+}
+.pot-button img {
+  display: block; width: clamp(210px, 34vw, 520px); height: auto;
+  object-fit: contain; filter: drop-shadow(0 16px 30px rgba(242, 173, 35, .22));
+  transition: filter .22s ease, transform .22s ease;
+  margin-top: 157px;
+}
+.pot-button:hover { transform: translateY(-5px) scale(1.025); }
+.pot-button:hover img { filter: drop-shadow(0 18px 42px rgba(255, 190, 52, .42)); }
+.pot-button:active { transform: scale(.97); }
+.pot-button:focus-visible { outline: 2px solid #f0bd55; outline-offset: 4px; }
+.pot-prompt {
+  display: inline-flex; align-items: center; gap: 8px; color: #f0bd55;
+  font-size: 13px; font-weight: 700; letter-spacing: .3px;
+}
+.pot-button.is-active img {
+  filter: drop-shadow(0 0 32px rgba(255, 190, 52, .55));
+  animation: pot-glow 1.8s ease-in-out infinite alternate;
+}
+@keyframes pot-glow {
+  from { filter: drop-shadow(0 0 18px rgba(255, 190, 52, .28)); }
+  to { filter: drop-shadow(0 0 38px rgba(255, 190, 52, .72)); }
+}
+@media (max-width: 600px) {
+  .pot-button img { width: min(72vw, 300px); }
+}
